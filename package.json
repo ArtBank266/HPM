@@ -1,0 +1,16 @@
+{
+  "name": "cc-ecommerce",
+  "version": "1.0.0",
+  "description": "E-commerce website with Shopping Cart and Admin Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "multer": "^2.2.0",
+    "uuid": "^10.0.0"
+  }
+}

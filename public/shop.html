@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HPM BIOAGRO — สินค้าเกษตรคุณภาพ ปุ๋ย สารชีวภัณฑ์ อุปกรณ์การเกษตร พร้อมส่งทั่วไทย">
+  <title>HPM BIOAGRO — สินค้าเกษตรคุณภาพ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">HPM BIOAGRO</span>
+      </a>
+      <div class="nav-actions">
+        <button class="cart-btn" id="logoutBtn" aria-label="ออกจากระบบ" title="บัญชีผู้ใช้ (ออกจากระบบ)" style="margin-right: 8px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button class="cart-btn" id="cartToggleBtn" aria-label="เปิดตะกร้าสินค้า">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-line">สินค้าเกษตร</span>
+        <span class="hero-line hero-accent">คุณภาพดี เพื่อเกษตรกรไทย</span>
+      </h1>
+      <p class="hero-subtitle">ปุ๋ย สารชีวภัณฑ์ และอุปกรณ์การเกษตรคุณภาพ จัดส่งทั่วไทย</p>
+      <a href="#products" class="hero-cta">เลือกซื้อสินค้า ↓</a>
+    </div>
+  </section>
+
+  <!-- ====== VIDEO SECTION ====== -->
+  <section class="section video-section" id="videos">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-icon">🎬</span>
+        วิดีโอโปรโมท
+      </h2>
+      <div class="video-grid" id="videoGrid">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRODUCTS SECTION ====== -->
+  <section class="section products-section" id="products">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="title-icon">📦</span>
+        สินค้าทั้งหมด
+      </h2>
+      <div class="product-grid" id="productGrid">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CART SIDEBAR ====== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">🛒 ตะกร้าสินค้า</h2>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="ปิดตะกร้า">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <span class="cart-empty-icon">🛒</span>
+        <p>ยังไม่มีสินค้าในตะกร้า</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total">
+        <span>ยอดรวมทั้งหมด</span>
+        <span class="cart-total-price" id="cartTotalPrice">฿0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">ดำเนินการสั่งซื้อ</button>
+    </div>
+  </aside>
+
+  <!-- ====== CHECKOUT MODAL ====== -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal checkout-modal" id="checkoutModal">
+      <div class="modal-header">
+        <h2>📋 ข้อมูลการสั่งซื้อ</h2>
+        <button class="modal-close-btn" id="checkoutCloseBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary" id="orderSummary">
+          <!-- filled via JS -->
+        </div>
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label for="customerName">ชื่อ-นามสกุล</label>
+            <input type="text" id="customerName" name="customerName" placeholder="กรอกชื่อ-นามสกุล" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">เบอร์โทรศัพท์</label>
+            <input type="tel" id="phone" name="phone" placeholder="0xx-xxx-xxxx" required>
+          </div>
+          <div class="form-group">
+            <label for="address">ที่อยู่จัดส่ง</label>
+            <textarea id="address" name="address" rows="3" placeholder="กรอกที่อยู่สำหรับจัดส่งสินค้า" required></textarea>
+          </div>
+          <div class="checkout-total">
+            <span>ยอดรวม:</span>
+            <span class="checkout-total-price" id="checkoutTotalPrice">฿0</span>
+          </div>
+          <button type="submit" class="submit-order-btn" id="submitOrderBtn">✔ ยืนยันการสั่งซื้อ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SUCCESS MODAL ====== -->
+  <div class="modal-overlay" id="successOverlay">
+    <div class="modal success-modal" id="successModal">
+      <div class="success-icon">✅</div>
+      <h2>สั่งซื้อสำเร็จ!</h2>
+      <p>ขอบคุณสำหรับคำสั่งซื้อค่ะ เราจะจัดส่งสินค้าให้เร็วที่สุด</p>
+      <button class="success-btn" id="successCloseBtn">ปิด</button>
+    </div>
+  </div>
+
+  <!-- ====== CHAT WIDGET ====== -->
+  <div class="chat-widget" id="chatWidget">
+    <button class="chat-toggle-btn" id="chatToggleBtn" aria-label="เปิดแชท">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-box-header">
+        <span>💬 แชทกับเรา</span>
+        <button class="chat-box-close" id="chatBoxClose">✕</button>
+      </div>
+      <div class="chat-box-messages" id="chatMessages">
+        <div class="chat-msg bot">สวัสดีค่ะ! มีอะไรให้ช่วยไหมคะ? 😊</div>
+      </div>
+      <div class="chat-box-input">
+        <input type="text" id="chatInput" placeholder="พิมพ์ข้อความ...">
+        <button id="chatSendBtn">ส่ง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          🌿 HPM BIOAGRO
+        </div>
+        <p class="footer-text">© 2026 HPM BIOAGRO — สินค้าเกษตรคุณภาพ ส่งตรงถึงไร่นาของคุณ</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

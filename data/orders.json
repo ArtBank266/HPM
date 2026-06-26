@@ -1,0 +1,36 @@
+[
+  {
+    "id": "order-4f079d7c",
+    "items": [
+      {
+        "id": "prod-004",
+        "name": "กระเป๋าสะพายข้าง",
+        "price": 750,
+        "qty": 1
+      },
+      {
+        "id": "prod-003",
+        "name": "รองเท้าผ้าใบ Classic",
+        "price": 1290,
+        "qty": 1
+      },
+      {
+        "id": "prod-002",
+        "name": "กางเกงขายาว Slim Fit",
+        "price": 890,
+        "qty": 1
+      },
+      {
+        "id": "prod-001",
+        "name": "เสื้อยืดคอกลม Premium",
+        "price": 590,
+        "qty": 1
+      }
+    ],
+    "total": 3520,
+    "customerName": "หกฟ",
+    "phone": "หกฟ",
+    "address": "ฟกก",
+    "createdAt": "2026-06-25T10:20:26.094Z"
+  }
+]

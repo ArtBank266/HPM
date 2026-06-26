@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HPM BIOAGRO — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- ====== TOP BAR ====== -->
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <span class="topbar-logo">🌿</span>
+      <h1 class="topbar-title">HPM BIOAGRO — Admin</h1>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="topbar-link">🏠 หน้าร้านค้า</a>
+      <button class="logout-btn" id="logoutBtn">🚪 ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main class="admin-main">
+    <!-- TABS -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="products">📦 สินค้า</button>
+      <button class="tab-btn" data-tab="videos">🎬 วิดีโอ</button>
+      <button class="tab-btn" data-tab="orders">📋 ออเดอร์</button>
+    </div>
+
+    <!-- ========== PRODUCTS TAB ========== -->
+    <div class="tab-content active" id="tab-products">
+      <div class="panel">
+        <h2 class="panel-title">เพิ่ม / แก้ไขสินค้า</h2>
+        <form id="productForm" class="admin-form">
+          <input type="hidden" id="editProductId">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prodName">ชื่อสินค้า</label>
+              <input type="text" id="prodName" placeholder="เช่น เสื้อยืด Premium" required>
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">ราคา (บาท)</label>
+              <input type="number" id="prodPrice" placeholder="เช่น 590" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prodImage">URL รูปภาพ</label>
+            <input type="url" id="prodImage" placeholder="https://example.com/image.jpg">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="prodSubmitBtn">➕ เพิ่มสินค้า</button>
+            <button type="button" class="btn btn-secondary" id="prodCancelBtn" style="display:none">✕ ยกเลิก</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">รายการสินค้าทั้งหมด</h2>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>รูป</th>
+                <th>ชื่อสินค้า</th>
+                <th>ราคา</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr><td colspan="4" class="empty-cell">กำลังโหลด...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== VIDEOS TAB ========== -->
+    <div class="tab-content" id="tab-videos">
+      <div class="panel">
+        <h2 class="panel-title">เพิ่มวิดีโอโปรโมท</h2>
+        <form id="videoForm" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vidTitle">ชื่อคลิป</label>
+              <input type="text" id="vidTitle" placeholder="เช่น รีวิวปุ๋ย สูตร 1" required>
+            </div>
+            <div class="form-group">
+              <label for="vidFile">อัปโหลดวิดีโอ (ลากไฟล์มาวางได้)</label>
+              <input type="file" id="vidFile" accept="video/mp4,video/x-m4v,video/*" required style="padding: 6px 10px; cursor: pointer; background: #fff;">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">➕ เพิ่มวิดีโอ</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">รายการวิดีโอทั้งหมด</h2>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ชื่อคลิป</th>
+                <th>URL</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="videosTableBody">
+              <tr><td colspan="3" class="empty-cell">กำลังโหลด...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ORDERS TAB ========== -->
+    <div class="tab-content" id="tab-orders">
+      <div class="panel">
+        <h2 class="panel-title">คำสั่งซื้อทั้งหมด</h2>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>เลขออเดอร์</th>
+                <th>ชื่อลูกค้า</th>
+                <th>เบอร์โทร</th>
+                <th>รายการสินค้า</th>
+                <th>ยอดรวม</th>
+                <th>ที่อยู่</th>
+                <th>วันที่</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="8" class="empty-cell">กำลังโหลด...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

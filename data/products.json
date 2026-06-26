@@ -1,0 +1,26 @@
+[
+  {
+    "id": "prod-001",
+    "name": "เสื้อยืดคอกลม Premium",
+    "price": 590,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop"
+  },
+  {
+    "id": "prod-002",
+    "name": "กางเกงขายาว Slim Fit",
+    "price": 890,
+    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=400&fit=crop"
+  },
+  {
+    "id": "prod-003",
+    "name": "รองเท้าผ้าใบ Classic",
+    "price": 1290,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": "prod-004",
+    "name": "กระเป๋าสะพายข้าง",
+    "price": 750,
+    "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop"
+  }
+]
